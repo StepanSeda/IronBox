@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "_macros.html" import actions, badge, art with context %}
+{% block content %}
+<section class="section">
+  <p class="muted"><a href="{{ url_for('index') }}#lekce">← Všechny lekce</a></p>
+  <div class="detail">
+    <div class="detail-img card-img {{ art(c.name) }}" role="img" aria-label="{{ c.name }}"></div>
+    <div>
+      <span class="chip">Lekce</span>
+      <h1 class="detail-title">{{ c.emoji }} {{ c.name }}</h1>
+      <p class="lead">{{ c.description }}</p>
+      <dl class="hero-stats">
+        <div><dt>{{ sessions|length }}</dt><dd>nadcházející termíny</dd></div>
+        <div><dt>{{ trainers|length }}</dt><dd>{{ 'trenér' if trainers|length == 1 else 'trenéři' }}</dd></div>
+        <div><dt>{{ ('⭐ ' ~ c.avg_rating) if c.avg_rating else '–' }}</dt><dd>hodnocení{{ ' (' ~ c.n_rating ~ ')' if c.n_rating }}</dd></div>
+      </dl>
+      {% if trainers %}<p class="muted">Vede: {{ trainers|join(', ') }}</p>{% endif %}
+    </div>
+  </div>
+  <h3 class="sub">Nadcházející termíny</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Termín</th><th>Trenér</th><th>Obsazeno</th><th></th></tr></thead>
+    <tbody>
+    {% for s in sessions %}
+      <tr><td class="when">{{ s.starts_at | fmt }}</td><td class="muted">{{ s.trainer }}</td><td>{{ badge(s) }}</td><td class="actions">{{ actions(s) }}</td></tr>
+    {% else %}<tr><td colspan="4" class="empty">Zatím není vypsaný žádný termín.</td></tr>{% endfor %}
+    </tbody></table></div>
+</section>
+{% endblock %}

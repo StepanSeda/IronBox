@@ -1,0 +1,15 @@
+{% macro actions(s) %}
+{% set free = s.capacity - s.taken %}
+<form method="post" action="{{ url_for('cancel' if s.mine else 'book', sid=s.id) }}"><input type="hidden" name="csrf" value="{{ csrf() }}">
+  {% if s.mine %}<button class="btn btn-small btn-ghost">Zrušit</button>
+  {% elif free <= 0 %}<button class="btn btn-small btn-ghost" formaction="{{ url_for('waitlist_leave' if s.wl else 'waitlist_join', sid=s.id) }}">{{ 'Opustit čekací listinu' if s.wl else 'Čekací listina' }}</button>
+  {% else %}<button class="btn btn-small">Rezervovat</button>{% endif %}
+</form>
+{% endmacro %}
+
+{% macro badge(s) %}
+{% set free = s.capacity - s.taken %}
+<span class="badge {{ 'full' if free <= 0 else 'low' if free <= 2 else 'ok' }}">{{ s.taken }} / {{ s.capacity }}</span>
+{% endmacro %}
+
+{% macro art(name) %}img-{{ name|art }}{% endmacro %}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IronBox Fitness – rezervace lekcí</title>
+  <meta name="description" content="Rezervační systém fitness centra IronBox: CrossFit, silový trénink, HIIT a jóga.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="nav-wrap">
+    <div class="navbar">
+      <a href="{{ url_for('index') }}" class="logo">
+        <span class="logo-mark">I</span>
+        <span class="logo-text">IronBox<small>Fitness</small></span>
+      </a>
+      <nav>
+        <a class="anchor" href="{{ url_for('index') }}#lekce">Lekce</a>
+        <a class="anchor" href="{{ url_for('index') }}#rozvrh">Rozvrh</a>
+        <a class="anchor" href="{{ url_for('week') }}">Týden</a>
+        <a class="anchor" href="{{ url_for('index') }}#cenik">Ceník</a>
+        <a class="anchor" href="{{ url_for('index') }}#kontakt">Kontakt</a>
+        {% if user %}
+          <a href="{{ url_for('my') }}">Moje rezervace</a>
+          <a href="{{ url_for('profile') }}">Profil</a>
+          <span class="credits" title="Kredity na rezervace">⚡ {{ user.credits }}</span>
+          {% if user.is_admin %}<a href="{{ url_for('admin') }}">Admin</a>{% endif %}
+          <a href="{{ url_for('logout') }}" class="btn btn-small btn-dark">Odhlásit ({{ user.name }})</a>
+        {% else %}
+          <a href="{{ url_for('register') }}">Registrace</a>
+          <a href="{{ url_for('login') }}" class="btn btn-small btn-dark">Přihlásit se</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <div class="flashes">
+    {% with msgs = get_flashed_messages(with_categories=true) %}
+      {% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}
+    {% endwith %}
+    {% for n in notes %}<div class="flash ok">🔔 {{ n.text }}</div>{% endfor %}
+  </div>
+
+  {% block content %}{% endblock %}
+
+  <footer><p>© 2026 IronBox Fitness · maturitní práce – rezervační systém</p></footer>
+</body>
+</html>

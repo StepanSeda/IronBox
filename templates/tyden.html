@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "_macros.html" import actions, badge with context %}
+{% block content %}
+<section class="section">
+  <div class="section-head">
+    <span class="chip">Týdenní rozvrh</span>
+    <h2>Týden <em>{{ monday.day }}. {{ monday.month }}. – {{ sunday.day }}. {{ sunday.month }}.</em></h2>
+  </div>
+  <div class="week-nav">
+    {% if off > 0 %}<a class="btn btn-small btn-soft" href="{{ url_for('week', t=off-1) }}">← Předchozí</a>{% endif %}
+    {% if off != 0 %}<a class="btn btn-small btn-soft" href="{{ url_for('week') }}">Tento týden</a>{% endif %}
+    {% if off < 8 %}<a class="btn btn-small btn-soft" href="{{ url_for('week', t=off+1) }}">Další →</a>{% endif %}
+  </div>
+  <div class="week">
+    {% for d in days %}
+    <div class="day {{ 'today' if d.today }}">
+      <h4>{{ d.name }} <small>{{ d.date.day }}. {{ d.date.month }}.</small></h4>
+      {% for s in d.sessions %}
+      <div class="slot">
+        <b>{{ s.starts_at[11:] }}</b>
+        <span>{{ s.emoji }} {{ s.cname }}</span>
+        <small class="muted">{{ s.trainer }}</small>
+        <div class="slot-foot">{{ badge(s) }} {{ actions(s) }}</div>
+      </div>
+      {% else %}<p class="muted day-empty">–</p>{% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

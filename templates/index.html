@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% from "_macros.html" import actions, badge, art with context %}
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <span class="chip">Fitness · CrossFit · Jablunkov</span>
+    <h1>Zarezervuj si <em>svůj trénink.</em></h1>
+    <p class="lead">Vyber lekci, zvol si termín a ověř si volná místa. Bez telefonování a bez čekání, rezervace zabere méně než minutu.</p>
+    <div class="hero-actions">
+      <a href="#rozvrh" class="btn">Zarezervovat lekci →</a>
+      <a href="#lekce" class="btn btn-soft">Prohlédnout lekce</a>
+    </div>
+    <dl class="hero-stats">
+      <div><dt>{{ stats.classes }}</dt><dd>druhy lekcí</dd></div>
+      <div><dt>{{ stats.trainers }}</dt><dd>trenéři</dd></div>
+      <div><dt>{{ stats.sessions }}</dt><dd>volné termíny</dd></div>
+      <div><dt>{{ stats.members }}</dt><dd>členů</dd></div>
+    </dl>
+  </div>
+
+  <div class="hero-visual">
+    <div class="arch" role="img" aria-label="Cvičení v tělocvičně"></div>
+    {% if sessions %}
+    <a class="float-card" href="#rozvrh">
+      <small>Nejbližší termín</small>
+      <strong>{{ sessions[0].cname }} · {{ sessions[0].starts_at | fmt }}</strong>
+      <span class="float-arrow">↗</span>
+    </a>
+    {% endif %}
+  </div>
+</section>
+
+<section id="lekce" class="section">
+  <div class="section-head">
+    <span class="chip">01 · Nabídka</span>
+    <h2>Najdi si lekci, <em>která tě baví.</em></h2>
+  </div>
+  <div class="cards">
+    {% for c in classes %}
+    <article class="card">
+      <a href="{{ url_for('class_detail', cid=c.id) }}" class="card-img {{ art(c.name) }}" aria-label="{{ c.name }}"></a>
+      <div class="card-body">
+        <small>Lekce {{ '%02d' % loop.index }}</small>
+        <h3><a href="{{ url_for('class_detail', cid=c.id) }}">{{ c.emoji }} {{ c.name }}</a></h3>
+        <p>{{ c.description }}</p>
+        {% if c.avg_rating %}<p class="rating">⭐ {{ c.avg_rating }} ({{ c.n_rating }})</p>{% endif %}
+        <a class="more" href="{{ url_for('class_detail', cid=c.id) }}">Termíny a detail →</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="rozvrh" class="section section-sand">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="chip">02 · Rozvrh</span>
+      <h2>Vyber si <em>termín.</em></h2>
+    </div>
+    <form method="get" class="filter">
+      <select name="lekce" onchange="this.form.submit()" aria-label="Filtr lekcí">
+        <option value="">Všechny lekce</option>
+        {% for c in classes %}<option value="{{ c.id }}" {{ 'selected' if cid == c.id }}>{{ c.name }}</option>{% endfor %}
+      </select>
+    </form>
+    <p class="muted week-link"><a href="{{ url_for('week') }}">Zobrazit týdenní přehled →</a></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Termín</th><th>Lekce</th><th>Trenér</th><th>Obsazeno</th><th></th></tr></thead>
+        <tbody>
+        {% for s in sessions %}
+          {% set free = s.capacity - s.taken %}
+          <tr>
+            <td class="when">{{ s.starts_at | fmt }}</td>
+            <td>{{ s.emoji }} {{ s.cname }}</td>
+            <td class="muted">{{ s.trainer }}</td>
+            <td>{{ badge(s) }}</td>
+            <td class="actions">{{ actions(s) }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="5" class="empty">Žádné termíny.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+
+<section id="treneri" class="section">
+  <div class="section-head">
+    <span class="chip">03 · Trenéři</span>
+    <h2>Lidé, kteří vás <em>povedou.</em></h2>
+  </div>
+  <div class="cards">
+    {% for t in trainers %}
+    <article class="card trainer">
+      <div class="avatar">{{ t.name.split()[0][0] }}{{ t.name.split()[-1][0] }}<img src="{{ url_for('static', filename='images/' ~ (t.name|slug) ~ '.jpg') }}" alt="{{ t.name }}" onerror="this.remove()"></div>
+      <h3>{{ t.name }}</h3>
+      <p class="muted">{{ t.classes.replace(',', ', ') }}</p>
+      <p class="muted"><small>{{ t.n }} vypsaných termínů</small></p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="cenik" class="section section-sand">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="chip">04 · Ceník</span>
+      <h2>Kredity <em>na lekce.</em></h2>
+      <p class="muted">Každá rezervace stojí 1 kredit, zrušení nejpozději 2 hodiny předem kredit vrací. Kredity dobije recepce (ukázkové ceny).</p>
+    </div>
+    <div class="cards prices">
+      <article class="card price"><small>Start</small><h3>5 kreditů</h3><p class="price-tag">zdarma</p><p>Dostaneš ihned po registraci.</p></article>
+      <article class="card price"><small>Pravidelně</small><h3>10 kreditů</h3><p class="price-tag">790 Kč</p><p>79 Kč za lekci.</p></article>
+      <article class="card price featured"><small>Nejvýhodnější</small><h3>20 kreditů</h3><p class="price-tag">1 390 Kč</p><p>69,50 Kč za lekci.</p></article>
+      <article class="card price"><small>Pro nadšence</small><h3>40 kreditů</h3><p class="price-tag">2 490 Kč</p><p>62,25 Kč za lekci.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="section">
+  <div class="section-head">
+    <span class="chip">05 · Časté otázky</span>
+    <h2>Než <em>přijdeš.</em></h2>
+  </div>
+  <div class="faq">
+    <details><summary>Jak zruším rezervaci?</summary><p>V sekci Moje rezervace u termínu zvol Zrušit. Zrušit lze nejpozději 2 hodiny před začátkem, kredit se vrátí.</p></details>
+    <details><summary>Co když je lekce plná?</summary><p>Zapiš se na čekací listinu. Když se místo uvolní, automaticky tě přihlásíme (odečte se kredit) a uvidíme se oznámením v aplikaci.</p></details>
+    <details><summary>Co si vzít s sebou?</summary><p>Sportovní oblečení, čistou obuv do haly, ručník a lahev s vodou. Na jógu stačí pohodlné oblečení, podložky máme.</p></details>
+    <details><summary>Jak dobiju kredity?</summary><p>Na recepci. Administrátor ti kredity přidá a hned se zobrazí v horní liště vedle jména.</p></details>
+    <details><summary>Dá se rezervace přidat do kalendáře?</summary><p>Ano, v sekci Moje rezervace je odkaz Přidat do kalendáře (.ics), který funguje s Google, Apple i Outlook kalendářem.</p></details>
+  </div>
+</section>
+
+<section id="kontakt" class="section">
+  <div class="section-head">
+    <span class="chip">06 · Kontakt</span>
+    <h2>Najdeš nás <em>v centru.</em></h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact">
+      <div><small>Adresa</small><p>Sportovní 12<br>739 91 Jablunkov</p></div>
+      <div><small>Kontakt</small><p>info@ironbox.cz<br>+420 123 456 789</p></div>
+      <div><small>Otevírací doba</small><p>Po–Pá 6:00–21:00<br>So 8:00–14:00</p></div>
+    </div>
+    <form method="post" action="{{ url_for('contact') }}" class="form contact-form"><input type="hidden" name="csrf" value="{{ csrf() }}">
+      <h3>Napiš nám</h3>
+      <label>Jméno<input name="name" value="{{ user.name if user }}" required></label>
+      <label>E-mail<input type="email" name="email" value="{{ user.email if user }}" required></label>
+      <label>Zpráva<textarea name="message" rows="4" required></textarea></label>
+      <button class="btn">Odeslat</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

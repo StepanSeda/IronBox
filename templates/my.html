@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section">
+  <h2>Moje rezervace</h2>
+  <div class="stats stats4" style="margin:0 0 24px">
+    <div><strong>{{ user.credits }}</strong><span>kreditů</span></div>
+    <div><strong>{{ upcoming|length }}</strong><span>nadcházející</span></div>
+    <div><strong>{{ mystats.done }}</strong><span>absolvováno</span></div>
+    <div><strong class="fav">{{ mystats.fav }}</strong><span>nejčastější lekce</span></div>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Termín</th><th>Lekce</th><th>Trenér</th><th></th></tr></thead>
+    <tbody>
+    {% for s in upcoming %}
+      <tr><td>{{ s.starts_at | fmt }}</td><td>{{ s.emoji }} {{ s.cname }}</td><td>{{ s.trainer }}</td>
+        <td><form method="post" action="{{ url_for('cancel', sid=s.id) }}"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="btn btn-small btn-ghost">Zrušit</button></form></td></tr>
+    {% else %}<tr><td colspan="4">Zatím nemáš žádnou rezervaci. <a href="{{ url_for('index') }}#rozvrh">Vybrat lekci</a></td></tr>
+    {% endfor %}
+    </tbody></table></div>
+  {% if upcoming %}<p><a href="{{ url_for('my_ics') }}">📅 Přidat do kalendáře (.ics)</a></p>{% endif %}
+  {% if wait %}
+  <h3 class="sub">Čekací listina</h3>
+  <ul class="muted">{% for s in wait %}<li>{{ s.starts_at | fmt }} – {{ s.cname }}
+    <form method="post" action="{{ url_for('waitlist_leave', sid=s.id) }}" style="display:inline"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="btn btn-small btn-ghost">Opustit</button></form></li>{% endfor %}</ul>
+  {% endif %}
+  {% if past %}
+  <h3 class="sub">Historie</h3>
+  <ul class="muted">{% for s in past %}<li>{{ s.starts_at | fmt }} – {{ s.cname }}
+    <form method="post" action="{{ url_for('rate', sid=s.id) }}" style="display:inline"><input type="hidden" name="csrf" value="{{ csrf() }}">
+    <select name="stars">{% for i in range(5,0,-1) %}<option value="{{ i }}" {{ 'selected' if rated.get(s.id) == i }}>{{ '⭐' * i }}</option>{% endfor %}</select>
+    <button class="btn btn-small btn-ghost">{{ 'Změnit' if rated.get(s.id) else 'Ohodnotit' }}</button></form></li>{% endfor %}</ul>
+  {% endif %}
+</section>
+{% endblock %}
