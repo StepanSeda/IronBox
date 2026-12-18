@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IronBox Fitness – rezervace lekcí</title>
+  <meta name="description" content="Rezervační systém fitness centra IronBox: CrossFit, silový trénink, HIIT a jóga.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body><div style="background:#1f1b16;color:#fff;text-align:center;padding:8px 12px;font:14px sans-serif">Statická ukázka aplikace IronBox Fitness (jen prohlížení). Rezervace, přihlášení a administrace fungují v plné verzi aplikace.</div>
+  <header class="nav-wrap">
+    <div class="navbar">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">I</span>
+        <span class="logo-text">IronBox<small>Fitness</small></span>
+      </a>
+      <nav>
+        <a class="anchor" href="index.html#lekce">Lekce</a>
+        <a class="anchor" href="index.html#rozvrh">Rozvrh</a>
+        <a class="anchor" href="tyden.html">Týden</a>
+        <a class="anchor" href="index.html#cenik">Ceník</a>
+        <a class="anchor" href="index.html#kontakt">Kontakt</a>
+        
+          <a href="ukazka.html">Registrace</a>
+          <a href="ukazka.html" class="btn btn-small btn-dark">Přihlásit se</a>
+        
+      </nav>
+    </div>
+  </header>
+
+  <div class="flashes">
+    
+      
+    
+    
+  </div>
+
+  
+<section class="hero">
+  <div class="hero-text">
+    <span class="chip">Fitness · CrossFit · Jablunkov</span>
+    <h1>Zarezervuj si <em>svůj trénink.</em></h1>
+    <p class="lead">Vyber lekci, zvol si termín a ověř si volná místa. Bez telefonování a bez čekání, rezervace zabere méně než minutu.</p>
+    <div class="hero-actions">
+      <a href="#rozvrh" class="btn">Zarezervovat lekci →</a>
+      <a href="#lekce" class="btn btn-soft">Prohlédnout lekce</a>
+    </div>
+    <dl class="hero-stats">
+      <div><dt>8</dt><dd>druhy lekcí</dd></div>
+      <div><dt>6</dt><dd>trenéři</dd></div>
+      <div><dt>50</dt><dd>volné termíny</dd></div>
+      <div><dt>6</dt><dd>členů</dd></div>
+    </dl>
+  </div>
+
+  <div class="hero-visual">
+    <div class="arch" role="img" aria-label="Cvičení v tělocvičně"></div>
+    
+    <a class="float-card" href="#rozvrh">
+      <small>Nejbližší termín</small>
+      <strong>Pilates · Pá 18. 12. 16:30</strong>
+      <span class="float-arrow">↗</span>
+    </a>
+    
+  </div>
+</section>
+
+<section id="lekce" class="section">
+  <div class="section-head">
+    <span class="chip">01 · Nabídka</span>
+    <h2>Najdi si lekci, <em>která tě baví.</em></h2>
+  </div>
+  <div class="cards">
+    
+    <article class="card">
+      <a href="lekce-1.html" class="card-img img-crossfit" aria-label="CrossFit"></a>
+      <div class="card-body">
+        <small>Lekce 01</small>
+        <h3><a href="lekce-1.html">🏋️ CrossFit</a></h3>
+        <p>Intenzivní funkční trénink pro všechny úrovně.</p>
+        <p class="rating">⭐ 4.7 (3)</p>
+        <a class="more" href="lekce-1.html">Termíny a detail →</a>
+      </div>
+    </article>
+    
+    <article class="card">
+      <a href="lekce-2.html" class="card-img img-silovy" aria-label="Silový trénink"></a>
+      <div class="card-body">
+        <small>Lekce 02</small>
+        <h3><a href="lekce-2.html">💪 Silový trénink</a></h3>
+        <p>Základní cviky s velkými činkami pod vedením trenéra.</p>
+        
+        <a class="more" href="lekce-2.html">Termíny a detail →</a>
+      </div>
+    </article>
+    
+    <article class="card">
+      <a href="lekce-3.html" class="card-img img-hiit" aria-label="HIIT"></a>
+      <div class="card-body">
+        <small>Lekce 03</small>
+        <h3><a href="lekce-3.html">🔥 HIIT</a></h3>
+        <p>Krátký intervalový trénink na 45 minut.</p>
+        <p class="rating">⭐ 4.5 (2)</p>
+        <a class="more" href="lekce-3.html">Termíny a detail →</a>
+      </div>
+    </article>
+    
+    <article class="card">
+      <a href="lekce-4.html" class="card-img img-joga" aria-label="Jóga a mobilita"></a>
+      <div class="card-body">
+        <small>Lekce 04</small>
+        <h3><a href="lekce-4.html">🧘 Jóga a mobilita</a></h3>
+        <p>Protažení, uvolnění a regenerace.</p>
+        <p class="rating">⭐ 5.0 (2)</p>
+        <a class="more" href="lekce-4.html">Termíny a detail →</a>
+      </div>
+    </article>
+    
+    <article class="card">
+      <a href="lekce-5.html" class="card-img img-spinning" aria-label="Spinning"></a>
+      <div class="card-body">
+        <small>Lekce 05</small>
+        <h3><a href="lekce-5.html">🚴 Spinning</a></h3>
+        <p>Jízda na kole v rytmu hudby, skvělé na kondici a vytrvalost.</p>
+        <p class="rating">⭐ 5.0 (1)</p>
+        <a class="more" href="lekce-5.html">Termíny a detail →</a>
+      </div>
+    </article>
+    
+    <article class="card">
+      <a href="lekce-6.html" class="card-img img-box" aria-label="Box"></a>
+      <div class="card-body">
+        <small>Lekce 06</small>
+        <h3><a href="lekce-6.html">🥊 Box</a></h3>
+        <p>Základy boxu, práce na pytli a kondiční kombinace pro začátečníky.</p>
+        
+        <a class="more" href="lekce-6.html">Termíny a detail →</a>
+      </div>
+    </article>
+    
+    <article class="card">
+      <a href="lekce-7.html" class="card-img img-pilates" aria-label="Pilates"></a>
+      <div class="card-body">
+        <small>Lekce 07</small>
+        <h3><a href="lekce-7.html">🤸 Pilates</a></h3>
+        <p>Posilování středu těla, správné držení a pohyblivost páteře.</p>
+        
+        <a class="more" href="lekce-7.html">Termíny a detail →</a>
+      </div>
+    </article>
+    
+    <article class="card">
+      <a href="lekce-8.html" class="card-img img-zumba" aria-label="Zumba"></a>
+      <div class="card-body">
+        <small>Lekce 08</small>
+        <h3><a href="lekce-8.html">💃 Zumba</a></h3>
+        <p>Taneční lekce plná latinskoamerických rytmů, bez nutnosti umět tančit.</p>
+        
+        <a class="more" href="lekce-8.html">Termíny a detail →</a>
+      </div>
+    </article>
+    
+  </div>
+</section>
+
+<section id="rozvrh" class="section section-sand">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="chip">02 · Rozvrh</span>
+      <h2>Vyber si <em>termín.</em></h2>
+    </div>
+    <form method="get" class="filter">
+      <select name="lekce" onchange="this.form.submit()" aria-label="Filtr lekcí">
+        <option value="">Všechny lekce</option>
+        <option value="1" >CrossFit</option><option value="2" >Silový trénink</option><option value="3" >HIIT</option><option value="4" >Jóga a mobilita</option><option value="5" >Spinning</option><option value="6" >Box</option><option value="7" >Pilates</option><option value="8" >Zumba</option>
+      </select>
+    </form>
+    <p class="muted week-link"><a href="tyden.html">Zobrazit týdenní přehled →</a></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Termín</th><th>Lekce</th><th>Trenér</th><th>Obsazeno</th><th></th></tr></thead>
+        <tbody>
+        
+          
+          <tr>
+            <td class="when">Pá 18. 12. 16:30</td>
+            <td>🤸 Pilates</td>
+            <td class="muted">Lucie Horáková</td>
+            <td>
+
+<span class="badge ok">0 / 12</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">Pá 18. 12. 18:00</td>
+            <td>🥊 Box</td>
+            <td class="muted">Tomáš Kříž</td>
+            <td>
+
+<span class="badge ok">0 / 12</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">So 19. 12. 09:00</td>
+            <td>🏋️ CrossFit</td>
+            <td class="muted">Martin Beneš</td>
+            <td>
+
+<span class="badge ok">0 / 12</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">So 19. 12. 10:30</td>
+            <td>💃 Zumba</td>
+            <td class="muted">Lucie Horáková</td>
+            <td>
+
+<span class="badge ok">0 / 20</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">So 19. 12. 12:00</td>
+            <td>🧘 Jóga a mobilita</td>
+            <td class="muted">Eva Dvořáková</td>
+            <td>
+
+<span class="badge ok">0 / 15</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">Ne 20. 12. 10:00</td>
+            <td>💪 Silový trénink</td>
+            <td class="muted">Petr Novák</td>
+            <td>
+
+<span class="badge ok">0 / 10</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">Ne 20. 12. 11:30</td>
+            <td>🤸 Pilates</td>
+            <td class="muted">Lucie Horáková</td>
+            <td>
+
+<span class="badge ok">0 / 12</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">Po 21. 12. 07:00</td>
+            <td>🧘 Jóga a mobilita</td>
+            <td class="muted">Eva Dvořáková</td>
+            <td>
+
+<span class="badge ok">0 / 15</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">Po 21. 12. 17:00</td>
+            <td>💪 Silový trénink</td>
+            <td class="muted">Petr Novák</td>
+            <td>
+
+<span class="badge ok">0 / 10</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">Po 21. 12. 18:30</td>
+            <td>🚴 Spinning</td>
+            <td class="muted">Tomáš Kříž</td>
+            <td>
+
+<span class="badge ok">0 / 14</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">Út 22. 12. 06:30</td>
+            <td>🏋️ CrossFit</td>
+            <td class="muted">Martin Beneš</td>
+            <td>
+
+<span class="badge ok">0 / 12</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">Út 22. 12. 17:00</td>
+            <td>🔥 HIIT</td>
+            <td class="muted">Jana Svobodová</td>
+            <td>
+
+<span class="badge ok">0 / 12</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">Út 22. 12. 18:30</td>
+            <td>🤸 Pilates</td>
+            <td class="muted">Lucie Horáková</td>
+            <td>
+
+<span class="badge ok">0 / 12</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">St 23. 12. 17:00</td>
+            <td>🥊 Box</td>
+            <td class="muted">Tomáš Kříž</td>
+            <td>
+
+<span class="badge ok">0 / 12</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">St 23. 12. 18:30</td>
+            <td>💃 Zumba</td>
+            <td class="muted">Lucie Horáková</td>
+            <td>
+
+<span class="badge ok">0 / 20</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">St 23. 12. 19:30</td>
+            <td>💪 Silový trénink</td>
+            <td class="muted">Martin Beneš</td>
+            <td>
+
+<span class="badge ok">0 / 10</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">Čt 24. 12. 06:30</td>
+            <td>🚴 Spinning</td>
+            <td class="muted">Tomáš Kříž</td>
+            <td>
+
+<span class="badge ok">0 / 14</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">Čt 24. 12. 17:30</td>
+            <td>🏋️ CrossFit</td>
+            <td class="muted">Petr Novák</td>
+            <td>
+
+<span class="badge ok">0 / 12</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">Čt 24. 12. 19:00</td>
+            <td>🧘 Jóga a mobilita</td>
+            <td class="muted">Eva Dvořáková</td>
+            <td>
+
+<span class="badge ok">0 / 15</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">Pá 25. 12. 07:00</td>
+            <td>🔥 HIIT</td>
+            <td class="muted">Jana Svobodová</td>
+            <td>
+
+<span class="badge ok">0 / 12</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">Pá 25. 12. 16:30</td>
+            <td>🤸 Pilates</td>
+            <td class="muted">Lucie Horáková</td>
+            <td>
+
+<span class="badge ok">0 / 12</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">Pá 25. 12. 18:00</td>
+            <td>🥊 Box</td>
+            <td class="muted">Tomáš Kříž</td>
+            <td>
+
+<span class="badge ok">0 / 12</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">So 26. 12. 09:00</td>
+            <td>🏋️ CrossFit</td>
+            <td class="muted">Martin Beneš</td>
+            <td>
+
+<span class="badge ok">0 / 12</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">So 26. 12. 10:30</td>
+            <td>💃 Zumba</td>
+            <td class="muted">Lucie Horáková</td>
+            <td>
+
+<span class="badge ok">0 / 20</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">So 26. 12. 12:00</td>
+            <td>🧘 Jóga a mobilita</td>
+            <td class="muted">Eva Dvořáková</td>
+            <td>
+
+<span class="badge ok">0 / 15</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">Ne 27. 12. 10:00</td>
+            <td>💪 Silový trénink</td>
+            <td class="muted">Petr Novák</td>
+            <td>
+
+<span class="badge ok">0 / 10</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">Ne 27. 12. 11:30</td>
+            <td>🤸 Pilates</td>
+            <td class="muted">Lucie Horáková</td>
+            <td>
+
+<span class="badge ok">0 / 12</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">Po 28. 12. 07:00</td>
+            <td>🧘 Jóga a mobilita</td>
+            <td class="muted">Eva Dvořáková</td>
+            <td>
+
+<span class="badge ok">0 / 15</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">Po 28. 12. 17:00</td>
+            <td>💪 Silový trénink</td>
+            <td class="muted">Petr Novák</td>
+            <td>
+
+<span class="badge ok">0 / 10</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">Po 28. 12. 18:30</td>
+            <td>🚴 Spinning</td>
+            <td class="muted">Tomáš Kříž</td>
+            <td>
+
+<span class="badge ok">0 / 14</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">Út 29. 12. 06:30</td>
+            <td>🏋️ CrossFit</td>
+            <td class="muted">Martin Beneš</td>
+            <td>
+
+<span class="badge ok">0 / 12</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">Út 29. 12. 17:00</td>
+            <td>🔥 HIIT</td>
+            <td class="muted">Jana Svobodová</td>
+            <td>
+
+<span class="badge ok">0 / 12</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">Út 29. 12. 18:30</td>
+            <td>🤸 Pilates</td>
+            <td class="muted">Lucie Horáková</td>
+            <td>
+
+<span class="badge ok">0 / 12</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">St 30. 12. 17:00</td>
+            <td>🥊 Box</td>
+            <td class="muted">Tomáš Kříž</td>
+            <td>
+
+<span class="badge ok">0 / 12</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">St 30. 12. 18:30</td>
+            <td>💃 Zumba</td>
+            <td class="muted">Lucie Horáková</td>
+            <td>
+
+<span class="badge ok">0 / 20</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">St 30. 12. 19:30</td>
+            <td>💪 Silový trénink</td>
+            <td class="muted">Martin Beneš</td>
+            <td>
+
+<span class="badge ok">0 / 10</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">Čt 31. 12. 06:30</td>
+            <td>🚴 Spinning</td>
+            <td class="muted">Tomáš Kříž</td>
+            <td>
+
+<span class="badge ok">0 / 14</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">Čt 31. 12. 17:30</td>
+            <td>🏋️ CrossFit</td>
+            <td class="muted">Petr Novák</td>
+            <td>
+
+<span class="badge ok">0 / 12</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">Čt 31. 12. 19:00</td>
+            <td>🧘 Jóga a mobilita</td>
+            <td class="muted">Eva Dvořáková</td>
+            <td>
+
+<span class="badge ok">0 / 15</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">Pá 1. 1. 07:00</td>
+            <td>🔥 HIIT</td>
+            <td class="muted">Jana Svobodová</td>
+            <td>
+
+<span class="badge ok">0 / 12</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">Pá 1. 1. 16:30</td>
+            <td>🤸 Pilates</td>
+            <td class="muted">Lucie Horáková</td>
+            <td>
+
+<span class="badge ok">0 / 12</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">Pá 1. 1. 18:00</td>
+            <td>🥊 Box</td>
+            <td class="muted">Tomáš Kříž</td>
+            <td>
+
+<span class="badge ok">0 / 12</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">So 2. 1. 09:00</td>
+            <td>🏋️ CrossFit</td>
+            <td class="muted">Martin Beneš</td>
+            <td>
+
+<span class="badge ok">0 / 12</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">So 2. 1. 10:30</td>
+            <td>💃 Zumba</td>
+            <td class="muted">Lucie Horáková</td>
+            <td>
+
+<span class="badge ok">0 / 20</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">So 2. 1. 12:00</td>
+            <td>🧘 Jóga a mobilita</td>
+            <td class="muted">Eva Dvořáková</td>
+            <td>
+
+<span class="badge ok">0 / 15</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">Ne 3. 1. 10:00</td>
+            <td>💪 Silový trénink</td>
+            <td class="muted">Petr Novák</td>
+            <td>
+
+<span class="badge ok">0 / 10</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">Ne 3. 1. 11:30</td>
+            <td>🤸 Pilates</td>
+            <td class="muted">Lucie Horáková</td>
+            <td>
+
+<span class="badge ok">0 / 12</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">Po 4. 1. 07:00</td>
+            <td>🧘 Jóga a mobilita</td>
+            <td class="muted">Eva Dvořáková</td>
+            <td>
+
+<span class="badge ok">0 / 15</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">Po 4. 1. 17:00</td>
+            <td>💪 Silový trénink</td>
+            <td class="muted">Petr Novák</td>
+            <td>
+
+<span class="badge ok">0 / 10</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+          
+          <tr>
+            <td class="when">Po 4. 1. 18:30</td>
+            <td>🚴 Spinning</td>
+            <td class="muted">Tomáš Kříž</td>
+            <td>
+
+<span class="badge ok">0 / 14</span>
+</td>
+            <td class="actions">
+
+<form method="get" action="ukazka.html">
+  <button class="btn btn-small">Rezervovat</button>
+</form>
+</td>
+          </tr>
+        
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+
+<section id="treneri" class="section">
+  <div class="section-head">
+    <span class="chip">03 · Trenéři</span>
+    <h2>Lidé, kteří vás <em>povedou.</em></h2>
+  </div>
+  <div class="cards">
+    
+    <article class="card trainer">
+      <div class="avatar">LH<img src="static/images/lucie-horakova.jpg" alt="Lucie Horáková" onerror="this.remove()"></div>
+      <h3>Lucie Horáková</h3>
+      <p class="muted">Pilates, Zumba</p>
+      <p class="muted"><small>15 vypsaných termínů</small></p>
+    </article>
+    
+    <article class="card trainer">
+      <div class="avatar">TK<img src="static/images/tomas-kriz.jpg" alt="Tomáš Kříž" onerror="this.remove()"></div>
+      <h3>Tomáš Kříž</h3>
+      <p class="muted">Box, Spinning</p>
+      <p class="muted"><small>13 vypsaných termínů</small></p>
+    </article>
+    
+    <article class="card trainer">
+      <div class="avatar">PN<img src="static/images/petr-novak.jpg" alt="Petr Novák" onerror="this.remove()"></div>
+      <h3>Petr Novák</h3>
+      <p class="muted">CrossFit, Silový trénink</p>
+      <p class="muted"><small>10 vypsaných termínů</small></p>
+    </article>
+    
+    <article class="card trainer">
+      <div class="avatar">MB<img src="static/images/martin-benes.jpg" alt="Martin Beneš" onerror="this.remove()"></div>
+      <h3>Martin Beneš</h3>
+      <p class="muted">CrossFit, Silový trénink</p>
+      <p class="muted"><small>10 vypsaných termínů</small></p>
+    </article>
+    
+    <article class="card trainer">
+      <div class="avatar">ED<img src="static/images/eva-dvorakova.jpg" alt="Eva Dvořáková" onerror="this.remove()"></div>
+      <h3>Eva Dvořáková</h3>
+      <p class="muted">Jóga a mobilita</p>
+      <p class="muted"><small>10 vypsaných termínů</small></p>
+    </article>
+    
+    <article class="card trainer">
+      <div class="avatar">JS<img src="static/images/jana-svobodova.jpg" alt="Jana Svobodová" onerror="this.remove()"></div>
+      <h3>Jana Svobodová</h3>
+      <p class="muted">HIIT</p>
+      <p class="muted"><small>7 vypsaných termínů</small></p>
+    </article>
+    
+  </div>
+</section>
+
+<section id="cenik" class="section section-sand">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="chip">04 · Ceník</span>
+      <h2>Kredity <em>na lekce.</em></h2>
+      <p class="muted">Každá rezervace stojí 1 kredit, zrušení nejpozději 2 hodiny předem kredit vrací. Kredity dobije recepce (ukázkové ceny).</p>
+    </div>
+    <div class="cards prices">
+      <article class="card price"><small>Start</small><h3>5 kreditů</h3><p class="price-tag">zdarma</p><p>Dostaneš ihned po registraci.</p></article>
+      <article class="card price"><small>Pravidelně</small><h3>10 kreditů</h3><p class="price-tag">790 Kč</p><p>79 Kč za lekci.</p></article>
+      <article class="card price featured"><small>Nejvýhodnější</small><h3>20 kreditů</h3><p class="price-tag">1 390 Kč</p><p>69,50 Kč za lekci.</p></article>
+      <article class="card price"><small>Pro nadšence</small><h3>40 kreditů</h3><p class="price-tag">2 490 Kč</p><p>62,25 Kč za lekci.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="section">
+  <div class="section-head">
+    <span class="chip">05 · Časté otázky</span>
+    <h2>Než <em>přijdeš.</em></h2>
+  </div>
+  <div class="faq">
+    <details><summary>Jak zruším rezervaci?</summary><p>V sekci Moje rezervace u termínu zvol Zrušit. Zrušit lze nejpozději 2 hodiny před začátkem, kredit se vrátí.</p></details>
+    <details><summary>Co když je lekce plná?</summary><p>Zapiš se na čekací listinu. Když se místo uvolní, automaticky tě přihlásíme (odečte se kredit) a uvidíme se oznámením v aplikaci.</p></details>
+    <details><summary>Co si vzít s sebou?</summary><p>Sportovní oblečení, čistou obuv do haly, ručník a lahev s vodou. Na jógu stačí pohodlné oblečení, podložky máme.</p></details>
+    <details><summary>Jak dobiju kredity?</summary><p>Na recepci. Administrátor ti kredity přidá a hned se zobrazí v horní liště vedle jména.</p></details>
+    <details><summary>Dá se rezervace přidat do kalendáře?</summary><p>Ano, v sekci Moje rezervace je odkaz Přidat do kalendáře (.ics), který funguje s Google, Apple i Outlook kalendářem.</p></details>
+  </div>
+</section>
+
+<section id="kontakt" class="section">
+  <div class="section-head">
+    <span class="chip">06 · Kontakt</span>
+    <h2>Najdeš nás <em>v centru.</em></h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact">
+      <div><small>Adresa</small><p>Sportovní 12<br>739 91 Jablunkov</p></div>
+      <div><small>Kontakt</small><p>info@ironbox.cz<br>+420 123 456 789</p></div>
+      <div><small>Otevírací doba</small><p>Po–Pá 6:00–21:00<br>So 8:00–14:00</p></div>
+    </div>
+    <form method="get" action="ukazka.html" class="form contact-form">
+      <h3>Napiš nám</h3>
+      <label>Jméno<input name="name" value="" required></label>
+      <label>E-mail<input type="email" name="email" value="" required></label>
+      <label>Zpráva<textarea name="message" rows="4" required></textarea></label>
+      <button class="btn">Odeslat</button>
+    </form>
+  </div>
+</section>
+
+
+  <footer><p>© 2026 IronBox Fitness · maturitní práce – rezervační systém</p></footer>
+</body>
+</html>
